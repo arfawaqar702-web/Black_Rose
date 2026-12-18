@@ -1,0 +1,494 @@
+
+/* =====================================
+   GENERAL DESIGN
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 30%,
+            #30202e 0%,
+            #150e17 45%,
+            #060508 100%
+        );
+
+    color: #fff;
+    font-family: Georgia, serif;
+}
+
+/* Background glow */
+
+.background-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: #9c527b;
+    filter: blur(170px);
+    opacity: 0.12;
+
+    pointer-events: none;
+}
+
+/* =====================================
+   STARS
+===================================== */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: #e6c5d7;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.15;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 0.8;
+        transform: scale(1.3);
+    }
+}
+
+/* =====================================
+   MAIN PAGE
+===================================== */
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 28px 15px 45px;
+
+    position: relative;
+    z-index: 1;
+}
+
+/* =====================================
+   HEADING
+===================================== */
+
+.heading {
+    text-align: center;
+    animation: headingAppear 2s ease both;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #c49ab3;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #f0d3e2;
+    font-size: clamp(28px, 5vw, 43px);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px #b47b9b55;
+}
+
+.subtitle {
+    color: #c5adbd;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@keyframes headingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   ROSE SECTION
+===================================== */
+
+.rose-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.rose-frame {
+    position: relative;
+
+    width: min(90vw, 390px);
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    isolation: isolate;
+}
+
+/* Glow behind rose */
+
+.rose-light {
+    position: absolute;
+    inset: 8%;
+
+    background: #b56a91;
+    border-radius: 50%;
+
+    filter: blur(65px);
+    opacity: 0;
+
+    animation: glowAppear 3s ease 2s forwards;
+}
+
+@keyframes glowAppear {
+    to {
+        opacity: 0.25;
+    }
+}
+
+/* Actual photographic rose */
+
+.rose-image {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    filter:
+        brightness(0.82)
+        contrast(1.15)
+        saturate(0.85)
+        blur(12px);
+
+    opacity: 0;
+
+    clip-path: circle(0% at 50% 50%);
+
+    transform: scale(0.45) rotate(-18deg);
+
+    animation: realisticBloom 4.5s cubic-bezier(.2,.75,.25,1)
+               1.5s forwards;
+
+    box-shadow:
+        0 0 45px rgba(175, 106, 146, 0.2),
+        0 0 100px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes realisticBloom {
+
+    0% {
+        opacity: 0;
+        clip-path: circle(0% at 50% 50%);
+        transform: scale(0.45) rotate(-18deg);
+        filter: brightness(0.5) blur(12px);
+    }
+
+    45% {
+        opacity: 1;
+        clip-path: circle(40% at 50% 50%);
+        transform: scale(0.8) rotate(7deg);
+        filter: brightness(0.7) blur(5px);
+    }
+
+    75% {
+        clip-path: circle(65% at 50% 50%);
+        transform: scale(1.08) rotate(-2deg);
+        filter: brightness(0.85) blur(1px);
+    }
+
+    100% {
+        opacity: 1;
+        clip-path: circle(72% at 50% 50%);
+        transform: scale(1) rotate(0deg);
+        filter: brightness(0.9) contrast(1.15);
+    }
+}
+
+/* Soft light moving across the rose */
+
+.rose-shine {
+    position: absolute;
+    z-index: 3;
+
+    width: 130%;
+    height: 35%;
+
+    top: -30%;
+    left: -15%;
+
+    background: linear-gradient(
+        transparent,
+        rgba(255,255,255,0.13),
+        transparent
+    );
+
+    transform: rotate(-35deg);
+    pointer-events: none;
+
+    animation: shine 3s ease 6s forwards;
+}
+
+@keyframes shine {
+    to {
+        top: 130%;
+    }
+}
+
+/* =====================================
+   SORRY WORDS
+===================================== */
+
+.sorry-layer {
+    position: absolute;
+    z-index: 5;
+
+    inset: 9%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.sorry-word {
+    position: absolute;
+
+    color: #f5e2ec;
+
+    font-size: clamp(9px, 2.6vw, 13px);
+    font-weight: bold;
+    letter-spacing: 1.2px;
+
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px #dba8c7,
+        0 2px 5px #000;
+
+    opacity: 0;
+
+    white-space: nowrap;
+
+    animation: wordAppear 1s ease forwards;
+}
+
+@keyframes wordAppear {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(12px);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.15) translateY(-2px);
+    }
+
+    100% {
+        opacity: 0.92;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* =====================================
+   ROSE CAPTION
+===================================== */
+
+.rose-caption {
+    color: #d8b5ca;
+    text-align: center;
+
+    font-size: 14px;
+    letter-spacing: 2px;
+
+    margin-top: 12px;
+
+    opacity: 0;
+    animation: captionAppear 1.5s ease 7s forwards;
+}
+
+@keyframes captionAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+/* =====================================
+   APOLOGY LETTER
+===================================== */
+
+.letter {
+    width: min(100%, 720px);
+
+    margin-top: 55px;
+    padding: 32px;
+
+    background: rgba(32, 20, 32, 0.94);
+
+    border: 1px solid #79576d;
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 40px rgba(189, 111, 158, 0.1),
+        inset 0 0 25px rgba(255,255,255,0.02);
+
+    opacity: 0;
+    transform: translateY(35px);
+
+    animation: letterAppear 2s ease 8s forwards;
+}
+
+@keyframes letterAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.top-decoration {
+    text-align: center;
+    color: #d5a6c1;
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+.letter-label {
+    text-align: center;
+    color: #bd91ab;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #f0c9dc;
+    font-size: clamp(22px, 4vw, 31px);
+    line-height: 1.4;
+    margin-bottom: 27px;
+}
+
+.message p {
+    color: #eee1e9;
+    font-size: 16px;
+    line-height: 1.95;
+    margin-bottom: 18px;
+}
+
+.signature {
+    color: #edb9d1;
+    text-align: center;
+    font-size: 22px;
+    font-style: italic;
+    margin-top: 28px;
+}
+
+.bottom-decoration {
+    color: #b998aa;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 30px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    margin-top: 35px;
+    text-align: center;
+    color: #aa8b9f;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+        padding: 23px 12px 35px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    .rose-frame {
+        width: min(88vw, 340px);
+    }
+
+    .letter {
+        margin-top: 40px;
+        padding: 23px 19px;
+    }
+
+    .message p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .letter h2 {
+        font-size: 23px;
+    }
+
+    .sorry-word {
+        font-size: 10px;
+        letter-spacing: 0.6px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+    }
+}
